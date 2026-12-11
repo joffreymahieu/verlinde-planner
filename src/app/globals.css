@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Verlinde Beveiliging: huisstijl vertaald naar de app.
+   Nachtblauw is de merk- en actiekleur. Rood is het merkaccent (logo, actieve navigatie) en
+   wordt verder alleen semantisch gebruikt (te laat, fouten). Verdeling ca. 45% wit, 25% lichtgrijs,
+   25% nachtblauw, 5% rood. Alle kleuren staan hier; componenten gebruiken alleen deze tokens. */
+:root {
+  --radius: 0.5rem;
+
+  /* Merk */
+  --navy: #0b2340;
+  --navy-hover: #14335a;
+  --navy-active: #071a31;
+  --brand-red: #e53935;
+
+  /* Vlakken en tekst */
+  --background: #f2f4f7;
+  --foreground: #0b2340;
+  --foreground-2: #334155;
+  --muted-foreground: #64748b;
+  --card: #ffffff;
+  --card-foreground: #0b2340;
+  --popover: #ffffff;
+  --popover-foreground: #0b2340;
+  --subtle: #f8fafc;
+  --hover: #f5f7fa;
+  --selected: #eaf0f7;
+  --selected-strong: #d6e1ee;
+  --muted: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --input: #d5dce5;
+
+  --primary: var(--navy);
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f7;
+  --secondary-foreground: #0b2340;
+  --accent: var(--selected);
+  --accent-foreground: #0b2340;
+  --ring: #2f6fb3;
+
+  /* Semantiek: tekstkleur (AA op wit), zacht vlak, rand */
+  --danger: #c62828;
+  --danger-soft: #fdecec;
+  --danger-border: #f5c2c0;
+  --warning: #a15c07;
+  --warning-soft: #fdf4e3;
+  --success: #1f7a4d;
+  --success-soft: #e7f5ee;
+  --info: #1d5fa8;
+  --info-soft: #e8f1fb;
+  --destructive: var(--danger);
+
+  /* Zijbalk */
+  --sidebar: var(--navy);
+  --sidebar-foreground: #c9d4e3;
+  --sidebar-muted: #8195b0;
+  --sidebar-hover: rgb(255 255 255 / 0.06);
+  --sidebar-active: rgb(255 255 255 / 0.1);
+  --sidebar-border: rgb(255 255 255 / 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-foreground-2: var(--foreground-2);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-subtle: var(--subtle);
+  --color-hover: var(--hover);
+  --color-selected: var(--selected);
+  --color-selected-strong: var(--selected-strong);
+  --color-navy: var(--navy);
+  --color-navy-hover: var(--navy-hover);
+  --color-navy-active: var(--navy-active);
+  --color-brand-red: var(--brand-red);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-border: var(--danger-border);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-border: var(--sidebar-border);
+  /* Oude namen, nu gekoppeld aan de semantiek */
+  --color-overdue: var(--danger);
+  --color-soon: var(--warning);
+  --color-planned: var(--info);
+  --color-ok: var(--success);
+  --color-fire: var(--danger);
+  --color-check: var(--muted-foreground);
+  --color-petrol-50: var(--selected);
+  --color-petrol-100: var(--selected-strong);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 2px);
+  --radius-2xl: calc(var(--radius) + 2px);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 1px 2px rgb(11 35 64 / 0.05);
+  --shadow-lift: 0 1px 3px rgb(11 35 64 / 0.08), 0 16px 40px -12px rgb(11 35 64 / 0.25);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { -webkit-tap-highlight-color: transparent; background: var(--background); }
+  @media (max-width: 639px) { body { font-size: 15px; } }
+  body {
+    @apply text-foreground antialiased;
+    font-size: 14px;
+    line-height: 1.5;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3 { letter-spacing: -0.011em; }
+  .tabular-nums, table, time { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes popover-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Zonder demo-sessie niets van de app tonen terwijl de browser naar het loginscherm gaat. */
+html[data-auth="nee"] body { visibility: hidden; }
